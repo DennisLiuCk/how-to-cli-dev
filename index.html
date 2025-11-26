@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent CLI 開發工作流程指南</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/black.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Title Slide -->
+            <section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)">
+                <div class="title-container">
+                    <div class="ai-icon animated-icon">🤖</div>
+                    <h1 class="main-title">AI Agent CLI</h1>
+                    <h2 class="subtitle">開發工作流程指南</h2>
+                    <p class="tagline">讓 AI 成為你的超級開發夥伴</p>
+                    <div class="start-hint">
+                        <span class="arrow-down">↓</span>
+                        <span>按空白鍵或方向鍵開始</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What You'll Learn -->
+            <section data-background-gradient="linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%)">
+                <h2>📚 今天你將學到</h2>
+                <div class="learning-grid">
+                    <div class="learning-item fragment" data-fragment-index="1">
+                        <div class="icon">🧠</div>
+                        <h3>核心概念</h3>
+                        <p>AI Agent 的工作原理</p>
+                    </div>
+                    <div class="learning-item fragment" data-fragment-index="2">
+                        <div class="icon">📋</div>
+                        <h3>Context 策略</h3>
+                        <p>如何有效提供上下文</p>
+                    </div>
+                    <div class="learning-item fragment" data-fragment-index="3">
+                        <div class="icon">✍️</div>
+                        <h3>Prompt 技巧</h3>
+                        <p>CRAFT 框架實戰</p>
+                    </div>
+                    <div class="learning-item fragment" data-fragment-index="4">
+                        <div class="icon">🛠️</div>
+                        <h3>實戰場景</h3>
+                        <p>6 大開發情境應用</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part 1: Introduction -->
+            <section>
+                <section data-background-gradient="linear-gradient(135deg, #e94560 0%, #0f3460 100%)">
+                    <h1>Part 1</h1>
+                    <h2>🚀 工具介紹</h2>
+                    <p>認識 AI Agent CLI 工具</p>
+                </section>
+
+                <!-- Traditional vs Agentic -->
+                <section data-auto-animate>
+                    <h2>傳統 AI vs Agentic Coding</h2>
+                    <div class="comparison-container">
+                        <div class="comparison-box traditional fragment">
+                            <h3>🔮 傳統 AI 助手</h3>
+                            <ul>
+                                <li>單次問答模式</li>
+                                <li>需要手動複製貼上程式碼</li>
+                                <li>無法直接修改檔案</li>
+                                <li>缺乏專案上下文</li>
+                            </ul>
+                        </div>
+                        <div class="vs-icon fragment">⚡</div>
+                        <div class="comparison-box agentic fragment">
+                            <h3>🤖 Agentic Coding</h3>
+                            <ul>
+                                <li>自主執行多步驟任務</li>
+                                <li>直接讀寫專案檔案</li>
+                                <li>執行終端指令</li>
+                                <li>完整理解專案架構</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tool Comparison Interactive -->
+                <section>
+                    <h2>🔧 主流 AI Agent CLI 工具</h2>
+                    <div class="tool-cards">
+                        <div class="tool-card fragment" onclick="showToolDetails('claude')">
+                            <div class="tool-logo">🟠</div>
+                            <h3>Claude Code</h3>
+                            <div class="tool-stats">
+                                <span class="stat">200K Context</span>
+                                <span class="stat highlight">推薦</span>
+                            </div>
+                        </div>
+                        <div class="tool-card fragment" onclick="showToolDetails('codex')">
+                            <div class="tool-logo">🟢</div>
+                            <h3>OpenAI Codex CLI</h3>
+                            <div class="tool-stats">
+                                <span class="stat">128K Context</span>
+                            </div>
+                        </div>
+                        <div class="tool-card fragment" onclick="showToolDetails('gemini')">
+                            <div class="tool-logo">🔵</div>
+                            <h3>Gemini CLI</h3>
+                            <div class="tool-stats">
+                                <span class="stat">1M Context</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tool-details" class="tool-details-panel"></div>
+                </section>
+
+                <!-- CLAUDE.md Introduction -->
+                <section data-auto-animate>
+                    <h2>📄 CLAUDE.md 設定檔</h2>
+                    <p>讓 AI 快速理解你的專案</p>
+                    <pre><code class="language-markdown" data-trim data-line-numbers="1-3|5-10|12-18">
+# 專案名稱：Store API
+
+## 專案概述
+電商平台的店家管理服務
+
+## 技術棧
+- Java 17 + Spring Boot 3.2
+- MySQL 8.0 + Redis 7.0
+- Maven 構建
+
+## 目錄結構
+src/main/java/com/example/store/
+├── controller/  # REST API 端點
+├── service/     # 業務邏輯層
+├── repository/  # 資料存取層
+└── domain/      # 實體與 DTO
+                    </code></pre>
+                </section>
+            </section>
+
+            <!-- Part 2: Core Concepts -->
+            <section>
+                <section data-background-gradient="linear-gradient(135deg, #00b4d8 0%, #0077b6 100%)">
+                    <h1>Part 2</h1>
+                    <h2>🧠 核心概念</h2>
+                    <p>理解 AI Agent 的運作原理</p>
+                </section>
+
+                <!-- Working Loop Animation -->
+                <section>
+                    <h2>🔄 AI Agent 工作循環</h2>
+                    <div class="workflow-loop">
+                        <div class="loop-step" id="step1">
+                            <div class="step-icon">📥</div>
+                            <div class="step-label">收集上下文</div>
+                        </div>
+                        <div class="loop-arrow">→</div>
+                        <div class="loop-step" id="step2">
+                            <div class="step-icon">⚙️</div>
+                            <div class="step-label">執行動作</div>
+                        </div>
+                        <div class="loop-arrow">→</div>
+                        <div class="loop-step" id="step3">
+                            <div class="step-icon">✅</div>
+                            <div class="step-label">驗證結果</div>
+                        </div>
+                        <div class="loop-arrow loop-back">↩</div>
+                    </div>
+                    <button class="demo-btn" onclick="animateWorkflow()">▶ 播放動畫</button>
+                </section>
+
+                <!-- Context Window Interactive -->
+                <section>
+                    <h2>📦 Context Window 解析</h2>
+                    <p>AI 的「工作記憶」容量</p>
+                    <div class="context-window-demo">
+                        <div class="memory-bar">
+                            <div class="memory-fill" id="memoryFill">
+                                <span class="memory-text">0 / 200K tokens</span>
+                            </div>
+                        </div>
+                        <div class="token-calculator">
+                            <h4>🧮 Token 計算器</h4>
+                            <div class="calc-row">
+                                <label>輸入文字：</label>
+                                <textarea id="tokenInput" placeholder="輸入文字來計算 token 數量..." oninput="calculateTokens()"></textarea>
+                            </div>
+                            <div class="calc-result">
+                                <span>預估 Token 數：</span>
+                                <span id="tokenCount" class="token-number">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mental Model -->
+                <section data-auto-animate>
+                    <h2>🎯 正確的心智模型</h2>
+                    <div class="mental-model">
+                        <div class="model-wrong fragment">
+                            <div class="model-icon">❌</div>
+                            <p>"AI 是萬能的，什麼都會"</p>
+                        </div>
+                        <div class="model-wrong fragment">
+                            <div class="model-icon">❌</div>
+                            <p>"隨便問問就好，AI 會懂"</p>
+                        </div>
+                        <div class="model-correct fragment">
+                            <div class="model-icon">✅</div>
+                            <p class="highlight-text">"把 AI 當作新來的資深工程師"</p>
+                            <ul class="model-tips">
+                                <li>技術能力強，但不熟悉你的專案</li>
+                                <li>需要清楚的背景資訊</li>
+                                <li>給予充足的上下文，就能產出高品質成果</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Capabilities Quiz -->
+                <section>
+                    <h2>🎮 能力測驗</h2>
+                    <p>AI Agent 可以做到嗎？</p>
+                    <div class="quiz-container" id="capabilityQuiz">
+                        <div class="quiz-question">
+                            <p id="quizQuestion">讀取並分析整個專案的程式碼</p>
+                        </div>
+                        <div class="quiz-buttons">
+                            <button class="quiz-btn yes" onclick="checkAnswer(true)">✅ 可以</button>
+                            <button class="quiz-btn no" onclick="checkAnswer(false)">❌ 不行</button>
+                        </div>
+                        <div class="quiz-feedback" id="quizFeedback"></div>
+                        <button class="next-btn" id="nextQuizBtn" onclick="nextQuestion()" style="display:none;">下一題 →</button>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Part 3: Context Provision -->
+            <section>
+                <section data-background-gradient="linear-gradient(135deg, #f72585 0%, #7209b7 100%)">
+                    <h1>Part 3</h1>
+                    <h2>📋 Context 提供策略</h2>
+                    <p>如何有效地給 AI 足夠的資訊</p>
+                </section>
+
+                <!-- Pyramid Model -->
+                <section>
+                    <h2>🔺 金字塔模型</h2>
+                    <div class="pyramid-container">
+                        <div class="pyramid">
+                            <div class="pyramid-level level-4 fragment" data-fragment-index="4">
+                                <span>任務層</span>
+                                <small>具體要做什麼</small>
+                            </div>
+                            <div class="pyramid-level level-3 fragment" data-fragment-index="3">
+                                <span>檔案層</span>
+                                <small>相關的程式碼檔案</small>
+                            </div>
+                            <div class="pyramid-level level-2 fragment" data-fragment-index="2">
+                                <span>專案層</span>
+                                <small>技術棧、架構、慣例</small>
+                            </div>
+                            <div class="pyramid-level level-1 fragment" data-fragment-index="1">
+                                <span>業務層</span>
+                                <small>商業邏輯與領域知識</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- File Reference Demo -->
+                <section>
+                    <h2>📁 檔案引用語法</h2>
+                    <div class="syntax-demo">
+                        <div class="syntax-item fragment">
+                            <code class="syntax-code">@file:path/to/file.java</code>
+                            <span class="syntax-desc">引用單一檔案</span>
+                        </div>
+                        <div class="syntax-item fragment">
+                            <code class="syntax-code">@folder:src/main/java</code>
+                            <span class="syntax-desc">引用整個資料夾</span>
+                        </div>
+                        <div class="syntax-item fragment">
+                            <code class="syntax-code">@git:HEAD~5</code>
+                            <span class="syntax-desc">引用最近 5 次提交</span>
+                        </div>
+                    </div>
+                    <div class="try-it-box fragment">
+                        <h4>💡 試試看</h4>
+                        <input type="text" id="fileRefInput" placeholder="輸入檔案路徑..." class="file-input">
+                        <div class="file-ref-result" id="fileRefResult"></div>
+                    </div>
+                </section>
+
+                <!-- Context Checklist Interactive -->
+                <section>
+                    <h2>✅ Context 提供檢查表</h2>
+                    <div class="checklist-container">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <span class="checkbox">☐</span>
+                            <span class="item-text">提供了專案的技術棧資訊</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <span class="checkbox">☐</span>
+                            <span class="item-text">說明了相關的業務邏輯</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <span class="checkbox">☐</span>
+                            <span class="item-text">引用了相關的程式碼檔案</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <span class="checkbox">☐</span>
+                            <span class="item-text">提供了錯誤日誌或堆疊追蹤</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <span class="checkbox">☐</span>
+                            <span class="item-text">明確說明了預期的輸出格式</span>
+                        </div>
+                        <div class="checklist-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="checklistProgress"></div>
+                            </div>
+                            <span id="checklistText">0/5 完成</span>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Part 4: Prompting Guide -->
+            <section>
+                <section data-background-gradient="linear-gradient(135deg, #ff9f1c 0%, #e63946 100%)">
+                    <h1>Part 4</h1>
+                    <h2>✍️ Prompt 工程指南</h2>
+                    <p>CRAFT 框架與實戰技巧</p>
+                </section>
+
+                <!-- CRAFT Framework -->
+                <section>
+                    <h2>🎨 CRAFT 框架</h2>
+                    <div class="craft-container">
+                        <div class="craft-item fragment" data-letter="C">
+                            <div class="craft-letter">C</div>
+                            <div class="craft-content">
+                                <h3>Context</h3>
+                                <p>提供背景資訊</p>
+                            </div>
+                        </div>
+                        <div class="craft-item fragment" data-letter="R">
+                            <div class="craft-letter">R</div>
+                            <div class="craft-content">
+                                <h3>Role</h3>
+                                <p>指定 AI 的角色</p>
+                            </div>
+                        </div>
+                        <div class="craft-item fragment" data-letter="A">
+                            <div class="craft-letter">A</div>
+                            <div class="craft-content">
+                                <h3>Action</h3>
+                                <p>明確要執行的動作</p>
+                            </div>
+                        </div>
+                        <div class="craft-item fragment" data-letter="F">
+                            <div class="craft-letter">F</div>
+                            <div class="craft-content">
+                                <h3>Format</h3>
+                                <p>指定輸出格式</p>
+                            </div>
+                        </div>
+                        <div class="craft-item fragment" data-letter="T">
+                            <div class="craft-letter">T</div>
+                            <div class="craft-content">
+                                <h3>Target</h3>
+                                <p>定義目標受眾</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Prompt Builder -->
+                <section>
+                    <h2>🔨 Prompt 建構器</h2>
+                    <div class="prompt-builder">
+                        <div class="builder-inputs">
+                            <div class="input-group">
+                                <label>C - Context:</label>
+                                <input type="text" id="craftC" placeholder="我正在開發一個電商平台...">
+                            </div>
+                            <div class="input-group">
+                                <label>R - Role:</label>
+                                <input type="text" id="craftR" placeholder="作為資深 Java 工程師...">
+                            </div>
+                            <div class="input-group">
+                                <label>A - Action:</label>
+                                <input type="text" id="craftA" placeholder="請幫我分析這段程式碼...">
+                            </div>
+                            <div class="input-group">
+                                <label>F - Format:</label>
+                                <input type="text" id="craftF" placeholder="以條列式說明...">
+                            </div>
+                            <div class="input-group">
+                                <label>T - Target:</label>
+                                <input type="text" id="craftT" placeholder="給剛入職的工程師看...">
+                            </div>
+                        </div>
+                        <button class="build-btn" onclick="buildPrompt()">🚀 生成 Prompt</button>
+                        <div class="built-prompt" id="builtPrompt"></div>
+                    </div>
+                </section>
+
+                <!-- Good vs Bad Prompts -->
+                <section>
+                    <h2>👎 vs 👍 Prompt 比較</h2>
+                    <div class="prompt-comparison">
+                        <div class="prompt-example bad fragment">
+                            <div class="prompt-label">❌ 不好的 Prompt</div>
+                            <div class="prompt-text">"這個 bug 怎麼修？"</div>
+                            <div class="prompt-issues">
+                                <span class="issue">缺少上下文</span>
+                                <span class="issue">沒有錯誤資訊</span>
+                                <span class="issue">不明確</span>
+                            </div>
+                        </div>
+                        <div class="prompt-example good fragment">
+                            <div class="prompt-label">✅ 好的 Prompt</div>
+                            <div class="prompt-text">"在 StoreService.createStore() 方法中，當店家名稱包含特殊字元時會拋出 ValidationException。請分析 @file:StoreService.java 並找出驗證邏輯的問題，參考現有的 @file:StoreValidator.java 規範修復。"</div>
+                            <div class="prompt-strengths">
+                                <span class="strength">具體位置</span>
+                                <span class="strength">重現步驟</span>
+                                <span class="strength">相關檔案</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Prompt Templates -->
+                <section>
+                    <h2>📝 常用 Prompt 模板</h2>
+                    <div class="template-tabs">
+                        <button class="tab-btn active" onclick="showTemplate('understand')">理解程式碼</button>
+                        <button class="tab-btn" onclick="showTemplate('debug')">除錯問題</button>
+                        <button class="tab-btn" onclick="showTemplate('test')">撰寫測試</button>
+                        <button class="tab-btn" onclick="showTemplate('review')">程式碼審查</button>
+                    </div>
+                    <div class="template-content" id="templateContent">
+                        <pre><code id="templateCode" class="language-markdown">## 理解程式碼模板
+
+請幫我理解 @file:{{檔案路徑}} 的程式碼：
+
+1. 這個類別/函式的主要職責是什麼？
+2. 它依賴哪些其他元件？
+3. 資料流程是如何運作的？
+4. 有哪些需要注意的邊界條件？
+
+請以架構圖或流程圖輔助說明。</code></pre>
+                    </div>
+                    <button class="copy-btn" onclick="copyTemplate()">📋 複製模板</button>
+                </section>
+            </section>
+
+            <!-- Part 5: Practical Scenarios -->
+            <section>
+                <section data-background-gradient="linear-gradient(135deg, #06d6a0 0%, #118ab2 100%)">
+                    <h1>Part 5</h1>
+                    <h2>🛠️ 實戰場景</h2>
+                    <p>6 大開發情境應用</p>
+                </section>
+
+                <!-- Scenario Selector -->
+                <section>
+                    <h2>選擇情境深入了解</h2>
+                    <div class="scenario-grid">
+                        <div class="scenario-card" onclick="showScenario(1)">
+                            <div class="scenario-icon">🔍</div>
+                            <h3>程式碼理解</h3>
+                            <p>快速掌握陌生專案</p>
+                        </div>
+                        <div class="scenario-card" onclick="showScenario(2)">
+                            <div class="scenario-icon">🐛</div>
+                            <h3>生產除錯</h3>
+                            <p>分析日誌找出根因</p>
+                        </div>
+                        <div class="scenario-card" onclick="showScenario(3)">
+                            <div class="scenario-icon">📖</div>
+                            <h3>文件撰寫</h3>
+                            <p>自動生成技術文件</p>
+                        </div>
+                        <div class="scenario-card" onclick="showScenario(4)">
+                            <div class="scenario-icon">🧪</div>
+                            <h3>單元測試</h3>
+                            <p>提升程式碼覆蓋率</p>
+                        </div>
+                        <div class="scenario-card" onclick="showScenario(5)">
+                            <div class="scenario-icon">🏗️</div>
+                            <h3>功能設計</h3>
+                            <p>遵循架構模式開發</p>
+                        </div>
+                        <div class="scenario-card" onclick="showScenario(6)">
+                            <div class="scenario-icon">🔐</div>
+                            <h3>程式碼審查</h3>
+                            <p>安全與品質把關</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scenario Detail Modal -->
+                <section>
+                    <div class="scenario-detail" id="scenarioDetail">
+                        <h2 id="scenarioTitle">🔍 程式碼理解工作流程</h2>
+                        <div class="workflow-steps" id="scenarioSteps">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>開始探索</h4>
+                                    <p>"請概述這個專案的整體架構和主要模組"</p>
+                                </div>
+                            </div>
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>深入核心</h4>
+                                    <p>"@folder:src/main 請分析核心業務邏輯"</p>
+                                </div>
+                            </div>
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>追蹤資料流</h4>
+                                    <p>"從 API 進入點到資料庫，追蹤訂單建立的流程"</p>
+                                </div>
+                            </div>
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>產生文件</h4>
+                                    <p>"根據分析結果，產生架構文件"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Live Demo Simulation -->
+                <section>
+                    <h2>🎬 互動示範</h2>
+                    <div class="demo-terminal">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">Claude Code</span>
+                        </div>
+                        <div class="terminal-body" id="terminalBody">
+                            <div class="terminal-line prompt">$ claude</div>
+                            <div class="terminal-line output">歡迎使用 Claude Code！我是你的 AI 開發助手。</div>
+                            <div class="terminal-line output">請問我可以怎麼幫助你？</div>
+                        </div>
+                        <div class="terminal-input-area">
+                            <span class="prompt-symbol">></span>
+                            <input type="text" id="terminalInput" placeholder="輸入你的問題..." onkeypress="handleTerminalInput(event)">
+                        </div>
+                    </div>
+                    <div class="demo-suggestions">
+                        <button onclick="runDemoCommand('explain')">解釋程式碼</button>
+                        <button onclick="runDemoCommand('debug')">除錯問題</button>
+                        <button onclick="runDemoCommand('test')">撰寫測試</button>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Summary & Resources -->
+            <section>
+                <section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+                    <h2>📌 重點回顧</h2>
+                    <div class="summary-cards">
+                        <div class="summary-card fragment">
+                            <h3>🎯 心智模型</h3>
+                            <p>把 AI 當作新來的資深工程師</p>
+                        </div>
+                        <div class="summary-card fragment">
+                            <h3>📋 Context 是關鍵</h3>
+                            <p>越完整的上下文 = 越好的輸出</p>
+                        </div>
+                        <div class="summary-card fragment">
+                            <h3>✍️ CRAFT 框架</h3>
+                            <p>Context, Role, Action, Format, Target</p>
+                        </div>
+                        <div class="summary-card fragment">
+                            <h3>🔄 迭代改進</h3>
+                            <p>持續優化你的 Prompt 技巧</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Resources -->
+                <section>
+                    <h2>📚 學習資源</h2>
+                    <div class="resource-list">
+                        <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" class="resource-item">
+                            <span class="resource-icon">📖</span>
+                            <span>Claude Code 官方文件</span>
+                        </a>
+                        <a href="docs/scenarios/" class="resource-item">
+                            <span class="resource-icon">🎯</span>
+                            <span>6 大實戰場景教學</span>
+                        </a>
+                        <a href="cheatsheets/claude-code.md" class="resource-item">
+                            <span class="resource-icon">📋</span>
+                            <span>Claude Code 快速參考卡</span>
+                        </a>
+                        <a href="prompts/" class="resource-item">
+                            <span class="resource-icon">✍️</span>
+                            <span>Prompt 模板庫</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- End -->
+                <section data-background-gradient="linear-gradient(135deg, #e94560 0%, #0f3460 100%)">
+                    <div class="end-slide">
+                        <h1>🎉 開始你的 AI 開發之旅！</h1>
+                        <p class="end-tagline">讓 AI 成為你的超級開發夥伴</p>
+                        <div class="end-actions">
+                            <a href="https://claude.ai/download" target="_blank" class="action-btn primary">下載 Claude Code</a>
+                            <a href="sample-projects/store-api/" class="action-btn secondary">探索範例專案</a>
+                        </div>
+                        <div class="keyboard-hints">
+                            <span>⬅️ ➡️ 切換頁面</span>
+                            <span>ESC 總覽模式</span>
+                            <span>F 全螢幕</span>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
+    <script src="assets/js/interactive.js"></script>
+    <script>
+        // Initialize Reveal.js
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            progress: true,
+            center: true,
+            transition: 'slide',
+            backgroundTransition: 'fade',
+            plugins: [RevealHighlight, RevealNotes, RevealMarkdown]
+        });
+    </script>
+</body>
+</html>

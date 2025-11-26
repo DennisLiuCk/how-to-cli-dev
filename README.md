@@ -2,6 +2,21 @@
 
 > 使用 AI Agent CLI 工具 (Claude Code / OpenAI Codex / Gemini CLI) 提升日常開發效率的實戰指南
 
+## 🎯 互動式簡報
+
+**[👉 點此開啟互動式簡報](https://dennisliuck.github.io/how-to-cli-dev/)**
+
+本專案提供一個互動式的單頁網頁簡報，包含：
+- 🎨 動態視覺化的核心概念說明
+- 🎮 互動式的 Token 計算器與能力測驗
+- 📝 CRAFT Prompt 建構器
+- 💻 模擬終端機 Demo
+- 📋 實用的 Prompt 模板
+
+> 按 `空白鍵` 或 `方向鍵` 切換頁面，按 `ESC` 進入總覽模式，按 `F` 全螢幕
+
+---
+
 ## 專案目標
 
 本專案旨在向團隊成員展示如何有效利用 AI Agent CLI 工具來協助日常開發工作，包含：
@@ -26,6 +41,10 @@ Monitor:  OpenSearch / Glowroot / Grafana
 
 ```
 how-to-cli-dev/
+├── index.html                         # 互動式網頁簡報
+├── assets/                            # 網頁資源檔
+│   ├── css/custom.css                # 自訂樣式
+│   └── js/interactive.js             # 互動功能
 ├── README.md                          # 本文件
 ├── docs/                              # 簡報與教學文件
 │   ├── presentation/                  # 簡報投影片內容
@@ -58,11 +77,16 @@ how-to-cli-dev/
 
 ## 快速開始
 
+### 線上瀏覽
+直接開啟 [互動式簡報](https://dennisliuck.github.io/how-to-cli-dev/) 即可開始學習！
+
+### 本地開發
 1. Clone 此專案
-2. 閱讀 `docs/presentation/00-overview.md` 了解簡報架構
-3. 依序瀏覽各情境教學
-4. 使用 `sample-projects/store-api/` 進行實際操作練習
-5. 參考 `prompts/` 目錄中的範本進行 Prompt 練習
+2. 開啟 `index.html` 瀏覽互動式簡報
+3. 閱讀 `docs/presentation/00-overview.md` 了解詳細內容
+4. 依序瀏覽各情境教學
+5. 使用 `sample-projects/store-api/` 進行實際操作練習
+6. 參考 `prompts/` 目錄中的範本進行 Prompt 練習
 
 ## 簡報大綱
 
