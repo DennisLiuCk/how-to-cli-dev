@@ -147,10 +147,10 @@ project-root/
 ### 有效的錯誤資訊格式
 
 ```
-❌ 不好的方式：
+ 不好的方式：
 "程式 crash 了，幫我修"
 
-✅ 好的方式：
+ 好的方式：
 "執行 POST /api/orders 時出現以下錯誤：
 
 Exception: org.springframework.dao.DataIntegrityViolationException

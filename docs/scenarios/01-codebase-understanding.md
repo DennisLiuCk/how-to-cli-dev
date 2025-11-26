@@ -12,7 +12,7 @@
 ## 情境設定
 
 ```
-你剛被分配到一個 legacy 電商專案 (order-api)，
+你剛被分配到一個 legacy 電商專案 (store-api)，
 前任工程師已經離職，沒有完整的文件。
 你需要在一週內了解這個專案，並處理幾個待修的 bug。
 ```
@@ -22,7 +22,7 @@
 ### Prompt 範例
 
 ```
-我剛接手 order-api 這個 Spring Boot 專案，前任工程師沒有留下文件。
+我剛接手 store-api 這個 Spring Boot 專案，前任工程師沒有留下文件。
 請幫我快速了解這個專案：
 
 1. 先閱讀 pom.xml 了解使用的 dependency
@@ -58,7 +58,7 @@ AI 會：
     ┌───────────────────────────────────────────────────────────────────┐
     │ 回應：                                                            │
     │ "這是一個 Spring Boot 3.2 專案，使用 Java 17..."                 │
-    │ "主要功能是訂單管理，包含 CRUD 和狀態流轉..."                    │
+    │ "主要功能是店家管理，包含 CRUD 和狀態流轉..."                    │
     │ "使用 MySQL 8.0 + Redis 作為資料儲存..."                         │
     └───────────────────────────────────────────────────────────────────┘
 ```
@@ -71,7 +71,7 @@ AI 會：
 謝謝你的分析。接下來請幫我找出這個專案的核心邏輯：
 
 1. 找出所有的 @Service 類別，列出它們的主要功能
-2. 分析 OrderService（如果存在）的主要方法
+2. 分析 StoreService（如果存在）的主要方法
 3. 畫出核心類別之間的關係圖
 4. 識別這個專案與哪些外部服務互動
 ```
@@ -81,8 +81,8 @@ AI 會：
 ```java
 // AI 會找出類似這樣的核心類別關係：
 
-OrderController
-    └── OrderService
+StoreController
+    └── StoreService
             ├── OrderRepository
             ├── InventoryService (調用庫存服務)
             ├── UserService (驗證用戶)
@@ -93,16 +93,16 @@ OrderController
 
 ```mermaid
 classDiagram
-    class OrderController {
-        +createOrder()
+    class StoreController {
+        +createStore()
         +getOrder()
         +cancelOrder()
     }
 
-    class OrderService {
+    class StoreService {
         -orderRepository
         -inventoryService
-        +createOrder()
+        +createStore()
         +updateStatus()
         +calculateTotal()
     }
@@ -113,10 +113,10 @@ classDiagram
         +findByUserId()
     }
 
-    OrderController --> OrderService
-    OrderService --> OrderRepository
-    OrderService --> InventoryService
-    OrderService --> PaymentService
+    StoreController --> StoreService
+    StoreService --> OrderRepository
+    StoreService --> InventoryService
+    StoreService --> PaymentService
 ```
 
 ## Step 3: 追蹤特定功能的資料流
@@ -124,10 +124,10 @@ classDiagram
 ### Prompt 範例
 
 ```
-請幫我追蹤「訂單建立」這個功能的完整資料流：
+請幫我追蹤「店家建立」這個功能的完整資料流：
 
 從用戶發送 POST /api/orders 請求開始，
-到訂單資料寫入資料庫結束，
+到店家資料寫入資料庫結束，
 列出中間經過的每一層、每一個方法。
 
 格式要求：
@@ -139,24 +139,24 @@ classDiagram
 ### 預期輸出
 
 ```
-訂單建立資料流分析：
+店家建立資料流分析：
 
-Step 1: OrderController.createOrder()
+Step 1: StoreController.createStore()
         └─ 接收 HTTP POST /api/orders
         └─ 請求體解析為 CreateOrderRequest DTO
-        └─ 調用 OrderService
+        └─ 調用 StoreService
 
-Step 2: OrderService.createOrder()
-        └─ 🔑 業務邏輯開始
+Step 2: StoreService.createStore()
+        └─  業務邏輯開始
         └─ 驗證用戶存在：userService.getUser(userId)
         └─ 檢查庫存：inventoryService.checkStock(items)
         └─ 計算總價：calculateTotal(items, discounts)
 
-Step 3: OrderService.calculateTotal()
+Step 3: StoreService.calculateTotal()
         └─ 取得商品價格
         └─ 套用會員折扣
         └─ 計算運費
-        └─ 🔑 價格邏輯在此
+        └─  價格邏輯在此
 
 Step 4: OrderRepository.save()
         └─ 建立 Order entity
@@ -164,7 +164,7 @@ Step 4: OrderRepository.save()
         └─ 返回 order ID
 
 Step 5: InventoryService.deductStock()
-        └─ 🔑 庫存扣減邏輯
+        └─  庫存扣減邏輯
         └─ 使用 Redis 做分布式鎖
 
 Step 6: Response
@@ -201,7 +201,7 @@ AI 會生成類似 `ARCHITECTURE.md` 的文件：
 # Order-API 架構文件
 
 ## 專案概述
-訂單服務，負責處理電商平台的訂單生命週期。
+店家服務，負責處理電商平台的店家生命週期。
 
 ## 技術棧
 | 類型 | 技術 | 版本 |
@@ -276,7 +276,7 @@ AI 會生成類似 `ARCHITECTURE.md` 的文件：
 │                                                                              │
 │   4. 生成文件：架構概述 → 模組說明 → 開發指南                               │
 │                                                                              │
-│   💡 關鍵技巧：                                                              │
+│    關鍵技巧：                                                              │
 │   • 漸進式深入，不要一次問太多                                              │
 │   • 針對具體功能追蹤，而非全面瀏覽                                          │
 │   • 請 AI 標記重要的業務邏輯點                                              │

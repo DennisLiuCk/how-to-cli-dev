@@ -444,8 +444,8 @@ Retrieves order details by order ID.
 ### 技巧 1: 提供參考範例
 
 ```
-❌ "寫 API 文件"
-✅ "請參考 @docs/api/user-api.md 的格式撰寫 Order API 文件"
+ "寫 API 文件"
+ "請參考 @docs/api/user-api.md 的格式撰寫 Order API 文件"
 ```
 
 ### 技巧 2: 指定受眾
@@ -473,22 +473,22 @@ Retrieves order details by order ID.
 │                        文件撰寫的 AI 輔助流程                                │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│   📋 需求分析文件                                                           │
+│    需求分析文件                                                           │
 │      • 提供原始需求描述                                                     │
 │      • 要求 User Stories + Acceptance Criteria                             │
 │      • 請 AI 列出待確認事項                                                │
 │                                                                              │
-│   🏗️  技術設計文件                                                           │
+│     技術設計文件                                                           │
 │      • 提供現有專案架構作為參考                                             │
 │      • 要求 API + DB + 流程設計                                            │
 │      • 使用圖表說明架構                                                     │
 │                                                                              │
-│   📖 API 文件                                                               │
+│    API 文件                                                               │
 │      • 直接從程式碼生成                                                     │
 │      • 提供範例風格參考                                                     │
 │      • 包含 request/response 範例                                          │
 │                                                                              │
-│   💡 關鍵技巧                                                               │
+│    關鍵技巧                                                               │
 │      • 指定文件格式 (Markdown, etc.)                                       │
 │      • 提供參考範例                                                         │
 │      • 使用 Mermaid 繪製圖表                                               │

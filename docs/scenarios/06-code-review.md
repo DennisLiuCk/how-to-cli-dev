@@ -76,7 +76,7 @@ Review 角度：
 
 ## 問題列表
 
-### 🔴 Major #1: 缺少交易管理
+###  Major #1: 缺少交易管理
 
 **位置**: Line 45-60, `createOrder` 方法
 
@@ -103,7 +103,7 @@ public Order createOrder(CreateOrderRequest request) {
 
 ---
 
-### 🔴 Major #2: 空值檢查不完整
+###  Major #2: 空值檢查不完整
 
 **位置**: Line 78, `getOrderById` 方法
 
@@ -126,7 +126,7 @@ public OrderResponse getOrderById(Long id) {
 
 ---
 
-### 🟡 Minor #1: 魔術數字
+###  Minor #1: 魔術數字
 
 **位置**: Line 92
 
@@ -148,7 +148,7 @@ if (items.size() > MAX_ORDER_ITEMS) {
 
 ---
 
-### 💡 Suggestion #1: 使用 Lombok 簡化程式碼
+###  Suggestion #1: 使用 Lombok 簡化程式碼
 
 **位置**: Line 15-30
 
@@ -212,13 +212,13 @@ public class OrderService {
 # Security Review Report: OrderController.java
 
 ## 風險總覽
-- 🔴 High: 1
-- 🟠 Medium: 2
-- 🟡 Low: 1
+-  High: 1
+-  Medium: 2
+-  Low: 1
 
 ---
 
-## 🔴 High Risk: Broken Access Control
+##  High Risk: Broken Access Control
 
 ### 問題
 **位置**: Line 52, `getOrderById` 方法
@@ -263,7 +263,7 @@ public ResponseEntity<OrderResponse> getOrder(
 
 ---
 
-## 🟠 Medium Risk: Insufficient Input Validation
+##  Medium Risk: Insufficient Input Validation
 
 ### 問題
 **位置**: Line 35, `createOrder` 方法
@@ -291,7 +291,7 @@ public ResponseEntity<OrderResponse> create(
 
 ---
 
-## 🟠 Medium Risk: Missing Rate Limiting
+##  Medium Risk: Missing Rate Limiting
 
 ### 問題
 沒有對 API 進行 rate limiting，可能遭受暴力攻擊或 DoS。
@@ -309,7 +309,7 @@ public ResponseEntity<OrderResponse> create(...) {
 
 ---
 
-## 🟡 Low Risk: Sensitive Data in Logs
+##  Low Risk: Sensitive Data in Logs
 
 ### 問題
 **位置**: Line 48
@@ -353,7 +353,7 @@ log.info("Creating order for user: {}", request.getUserId());
 
 ## 問題列表
 
-### ⚡ Issue #1: N+1 Query Problem
+###  Issue #1: N+1 Query Problem
 
 **位置**: Line 85-95, `getUserOrders` 方法
 
@@ -390,7 +390,7 @@ List<Order> findByUserIdWithItems(@Param("userId") Long userId);
 
 ---
 
-### ⚡ Issue #2: Sequential API Calls
+###  Issue #2: Sequential API Calls
 
 **位置**: Line 45-55, `createOrder` 方法
 
@@ -426,7 +426,7 @@ Product product = productFuture.get();
 
 ---
 
-### ⚡ Issue #3: Missing Cache
+###  Issue #3: Missing Cache
 
 **位置**: Line 72, 頻繁查詢商品資訊
 
@@ -469,12 +469,12 @@ public Product getProduct(Long productId) {
 
 | 類別 | 狀態 |
 |------|------|
-| 功能正確性 | ⚠️ 需修改 |
-| 安全性 | 🔴 有高風險問題 |
-| 效能 | ⚠️ 有優化空間 |
-| 可維護性 | ✅ 良好 |
+| 功能正確性 |  需修改 |
+| 安全性 |  有高風險問題 |
+| 效能 |  有優化空間 |
+| 可維護性 |  良好 |
 
-**Review 決定**: 🔴 Request Changes
+**Review 決定**:  Request Changes
 
 ---
 
@@ -527,23 +527,23 @@ public Product getProduct(Long productId) {
 │                         Code Review Checklist                                │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  🔍 正確性                                                                  │
+│   正確性                                                                  │
 │     □ 邏輯是否正確                                                          │
 │     □ 邊界情況處理                                                          │
 │     □ 錯誤處理完整                                                          │
 │                                                                              │
-│  🔒 安全性                                                                  │
+│   安全性                                                                  │
 │     □ 輸入驗證                                                              │
 │     □ 授權檢查                                                              │
 │     □ 敏感資料處理                                                          │
 │     □ 日誌安全                                                              │
 │                                                                              │
-│  ⚡ 效能                                                                    │
+│   效能                                                                    │
 │     □ N+1 問題                                                              │
 │     □ 快取使用                                                              │
 │     □ 並行處理                                                              │
 │                                                                              │
-│  📖 可維護性                                                                │
+│   可維護性                                                                │
 │     □ 命名清晰                                                              │
 │     □ 職責單一                                                              │
 │     □ 測試覆蓋                                                              │
@@ -558,20 +558,20 @@ public Product getProduct(Long productId) {
 │                      Code Review 的 AI 輔助流程                              │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│   📋 明確 Review 角度                                                       │
+│    明確 Review 角度                                                       │
 │      • 正確性 / 安全性 / 效能 / 可維護性                                    │
 │      • 提供具體的檢查項目                                                   │
 │                                                                              │
-│   🎭 指定 AI 角色                                                           │
+│    指定 AI 角色                                                           │
 │      • "以安全專家的角度..."                                               │
 │      • "以效能工程師的角度..."                                             │
 │                                                                              │
-│   📝 結構化輸出                                                             │
+│    結構化輸出                                                             │
 │      • 嚴重程度分級                                                         │
 │      • 問題位置標註                                                         │
 │      • 修復建議附程式碼                                                     │
 │                                                                              │
-│   ⚠️  AI Review 的限制                                                      │
+│     AI Review 的限制                                                      │
 │      • 無法執行程式碼驗證                                                   │
 │      • 可能漏掉業務邏輯錯誤                                                 │
 │      • 需要人工審查 AI 的建議                                              │
@@ -589,4 +589,4 @@ public Product getProduct(Long productId) {
 3. **分步驟確認** - 複雜任務分解執行
 4. **驗證 AI 輸出** - 永遠審查生成的結果
 
-祝你開發順利！🚀
+祝你開發順利！

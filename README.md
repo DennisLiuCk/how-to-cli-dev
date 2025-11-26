@@ -6,12 +6,12 @@
 
 本專案旨在向團隊成員展示如何有效利用 AI Agent CLI 工具來協助日常開發工作，包含：
 
-- 🔍 **理解現有專案** - 快速掌握 legacy code 與新接手專案
-- 🐛 **線上問題排查** - 從 OpenSearch/Glowroot/Grafana 分析 root cause
-- 📝 **需求分析與文件撰寫** - 產出高品質技術文件
-- 🧪 **單元測試撰寫** - 提升程式碼覆蓋率
-- 🏗️ **新功能設計** - 依循現有架構設計新需求
-- 🔒 **Code Review & Security Review** - 確保程式碼品質與安全性
+- **理解現有專案** - 快速掌握 legacy code 與新接手專案
+- **線上問題排查** - 從 OpenSearch/Glowroot/Grafana 分析 root cause
+- **需求分析與文件撰寫** - 產出高品質技術文件
+- **單元測試撰寫** - 提升程式碼覆蓋率
+- **新功能設計** - 依循現有架構設計新需求
+- **Code Review & Security Review** - 確保程式碼品質與安全性
 
 ## 技術棧
 
@@ -42,31 +42,18 @@ how-to-cli-dev/
 │   │   ├── 05-feature-design.md
 │   │   └── 06-code-review.md
 │   └── best-practices/               # 最佳實踐
-│       ├── prompt-patterns.md
-│       ├── context-strategies.md
-│       └── tool-comparison.md
+│       └── prompt-patterns.md
 ├── sample-projects/                   # 範例專案 (模擬電商後台)
-│   ├── product-api/                  # 商品服務
-│   ├── user-api/                     # 用戶服務
-│   ├── store-api/                    # 店家服務
-│   └── order-api/                    # 訂單服務
+│   └── store-api/                    # 店家服務 (Demo 主要範例)
 ├── demo-scenarios/                    # 實際演示情境
-│   ├── legacy-code-analysis/         # Legacy 程式碼分析
-│   ├── prod-issue-debugging/         # 線上問題排查
-│   ├── test-generation/              # 測試生成
-│   └── security-review/              # 安全審查
+│   └── prod-issue-debugging/         # 線上問題排查範例 Log
 ├── prompts/                          # Prompt 範本庫
 │   ├── codebase/                     # 理解程式碼
-│   ├── debugging/                    # 除錯相關
-│   ├── documentation/                # 文件撰寫
-│   ├── testing/                      # 測試撰寫
-│   └── review/                       # Code Review
+│   └── debugging/                    # 除錯相關
 ├── diagrams/                         # 流程圖與架構圖
 │   └── workflows/                    # 工作流程圖
 └── cheatsheets/                      # 快速參考卡
-    ├── claude-code.md
-    ├── openai-codex.md
-    └── gemini-cli.md
+    └── claude-code.md
 ```
 
 ## 快速開始
@@ -74,7 +61,8 @@ how-to-cli-dev/
 1. Clone 此專案
 2. 閱讀 `docs/presentation/00-overview.md` 了解簡報架構
 3. 依序瀏覽各情境教學
-4. 參考 `prompts/` 目錄中的範本進行實作練習
+4. 使用 `sample-projects/store-api/` 進行實際操作練習
+5. 參考 `prompts/` 目錄中的範本進行 Prompt 練習
 
 ## 簡報大綱
 
@@ -87,6 +75,12 @@ how-to-cli-dev/
 | 5 | 情境實戰：文件與測試撰寫 | 15 min |
 | 6 | 情境實戰：Code Review & Security | 10 min |
 | 7 | Q&A 與討論 | 10 min |
+
+## 參考資源
+
+- [Claude Code 官方文件](https://docs.anthropic.com/en/docs/claude-code/overview)
+- [Claude Code Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
+- [GitHub - anthropics/claude-code](https://github.com/anthropics/claude-code)
 
 ---
 
