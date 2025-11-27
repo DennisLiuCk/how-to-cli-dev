@@ -1,8 +1,66 @@
 /**
- * Interactive functions for AI Agent CLI Presentation
+ * Interactive functions for AI Agent CLI Guide
+ * Fresh & Elegant Redesign
  */
 
-// Tool details data
+// ============================================
+// Scroll-based Navigation
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+    initScrollNavigation();
+    initFileRefDemo();
+    initQuiz();
+});
+
+function initScrollNavigation() {
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    // Smooth scroll for nav links
+    navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Update active nav on scroll
+    function updateActiveNav() {
+        let current = '';
+        const scrollPos = window.scrollY + 150;
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+
+            if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('data-section') === current) {
+                item.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveNav);
+    updateActiveNav();
+}
+
+// ============================================
+// Tool Details
+// ============================================
 const toolDetails = {
     claude: {
         name: 'Claude Code',
@@ -40,12 +98,22 @@ const toolDetails = {
     }
 };
 
-// Show tool details
 function showToolDetails(tool) {
     const panel = document.getElementById('tool-details');
     const data = toolDetails[tool];
 
     if (!data) return;
+
+    // Remove active state from all cards
+    document.querySelectorAll('.tool-card').forEach(card => {
+        card.style.borderColor = '';
+    });
+
+    // Add active state to selected card
+    const selectedCard = document.querySelector(`.tool-card[data-tool="${tool}"]`);
+    if (selectedCard) {
+        selectedCard.style.borderColor = '#E85A2B';
+    }
 
     panel.innerHTML = `
         <h4>${data.name}</h4>
@@ -58,8 +126,30 @@ function showToolDetails(tool) {
     panel.classList.add('active');
 }
 
-// Workflow animation
+// ============================================
+// Copy Code Function
+// ============================================
+function copyCode(button) {
+    const codeBlock = button.closest('.code-block');
+    const code = codeBlock.querySelector('code').textContent;
+
+    navigator.clipboard.writeText(code).then(() => {
+        const originalText = button.textContent;
+        button.textContent = '已複製！';
+        button.style.background = '#2D8A5B';
+
+        setTimeout(() => {
+            button.textContent = originalText;
+            button.style.background = '';
+        }, 2000);
+    });
+}
+
+// ============================================
+// Workflow Animation
+// ============================================
 let workflowAnimating = false;
+
 function animateWorkflow() {
     if (workflowAnimating) return;
     workflowAnimating = true;
@@ -69,23 +159,25 @@ function animateWorkflow() {
 
     // Reset all steps
     steps.forEach(id => {
-        document.getElementById(id).classList.remove('active');
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
     });
 
     function animateNextStep() {
         if (currentStep > 0) {
-            document.getElementById(steps[currentStep - 1]).classList.remove('active');
+            const prevEl = document.getElementById(steps[currentStep - 1]);
+            if (prevEl) prevEl.classList.remove('active');
         }
 
         if (currentStep < steps.length) {
-            document.getElementById(steps[currentStep]).classList.add('active');
+            const currentEl = document.getElementById(steps[currentStep]);
+            if (currentEl) currentEl.classList.add('active');
             currentStep++;
             setTimeout(animateNextStep, 1000);
         } else {
-            // Loop back animation
             setTimeout(() => {
-                document.getElementById(steps[steps.length - 1]).classList.remove('active');
-                currentStep = 0;
+                const lastEl = document.getElementById(steps[steps.length - 1]);
+                if (lastEl) lastEl.classList.remove('active');
                 workflowAnimating = false;
             }, 1000);
         }
@@ -94,32 +186,44 @@ function animateWorkflow() {
     animateNextStep();
 }
 
-// Token calculator
+// ============================================
+// Token Calculator
+// ============================================
 function calculateTokens() {
-    const input = document.getElementById('tokenInput').value;
+    const input = document.getElementById('tokenInput');
     const tokenCount = document.getElementById('tokenCount');
     const memoryFill = document.getElementById('memoryFill');
+    const memoryText = memoryFill?.querySelector('.memory-text');
 
-    // Rough estimation: ~4 chars per token for English, ~1.5 chars per Chinese character
+    if (!input || !tokenCount) return;
+
+    const text = input.value;
     let tokens = 0;
-    for (let char of input) {
+
+    for (let char of text) {
         if (/[\u4e00-\u9fff]/.test(char)) {
-            tokens += 0.7; // Chinese characters use more tokens
+            tokens += 0.7;
         } else {
-            tokens += 0.25; // English roughly 4 chars per token
+            tokens += 0.25;
         }
     }
     tokens = Math.ceil(tokens);
 
-    tokenCount.textContent = tokens;
+    tokenCount.textContent = tokens.toLocaleString();
 
-    // Update memory bar
-    const percentage = Math.min((tokens / 200000) * 100, 100);
-    memoryFill.style.width = percentage + '%';
-    memoryFill.querySelector('.memory-text').textContent = `${tokens.toLocaleString()} / 200K tokens`;
+    if (memoryFill) {
+        const percentage = Math.min((tokens / 200000) * 100, 100);
+        memoryFill.style.width = percentage + '%';
+    }
+
+    if (memoryText) {
+        memoryText.textContent = `${tokens.toLocaleString()} / 200K tokens`;
+    }
 }
 
-// Quiz functionality
+// ============================================
+// Quiz Functionality
+// ============================================
 const quizQuestions = [
     { question: '讀取並分析整個專案的程式碼', answer: true, explanation: '✅ AI Agent 可以讀取專案中的所有檔案並進行分析。' },
     { question: '直接在你的電腦上執行終端指令', answer: true, explanation: '✅ AI Agent 可以執行 shell 指令，如 git、npm、make 等。' },
@@ -133,20 +237,24 @@ const quizQuestions = [
 
 let currentQuizIndex = 0;
 
+function initQuiz() {
+    updateQuizProgress();
+}
+
 function checkAnswer(userAnswer) {
     const feedback = document.getElementById('quizFeedback');
     const nextBtn = document.getElementById('nextQuizBtn');
     const currentQuestion = quizQuestions[currentQuizIndex];
 
+    if (!feedback || !nextBtn) return;
+
     if (userAnswer === currentQuestion.answer) {
         feedback.className = 'quiz-feedback correct';
-        feedback.textContent = currentQuestion.explanation;
     } else {
         feedback.className = 'quiz-feedback wrong';
-        feedback.textContent = currentQuestion.explanation;
     }
-
-    nextBtn.style.display = 'inline-block';
+    feedback.textContent = currentQuestion.explanation;
+    nextBtn.style.display = 'inline-flex';
 }
 
 function nextQuestion() {
@@ -156,17 +264,36 @@ function nextQuestion() {
     const feedback = document.getElementById('quizFeedback');
     const nextBtn = document.getElementById('nextQuizBtn');
 
-    questionEl.textContent = quizQuestions[currentQuizIndex].question;
-    feedback.className = 'quiz-feedback';
-    feedback.textContent = '';
-    nextBtn.style.display = 'none';
+    if (questionEl) {
+        questionEl.textContent = quizQuestions[currentQuizIndex].question;
+    }
+    if (feedback) {
+        feedback.className = 'quiz-feedback';
+        feedback.textContent = '';
+    }
+    if (nextBtn) {
+        nextBtn.style.display = 'none';
+    }
+
+    updateQuizProgress();
 }
 
-// Checklist functionality
+function updateQuizProgress() {
+    const progressEl = document.getElementById('quizProgress');
+    if (progressEl) {
+        progressEl.textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
+    }
+}
+
+// ============================================
+// Checklist Functionality
+// ============================================
 function toggleCheck(element) {
     element.classList.toggle('checked');
     const checkbox = element.querySelector('.checkbox');
-    checkbox.textContent = element.classList.contains('checked') ? '☑' : '☐';
+    if (checkbox) {
+        checkbox.textContent = element.classList.contains('checked') ? '☑' : '☐';
+    }
     updateChecklistProgress();
 }
 
@@ -176,41 +303,48 @@ function updateChecklistProgress() {
     const progressFill = document.getElementById('checklistProgress');
     const progressText = document.getElementById('checklistText');
 
+    if (!progressFill || !progressText) return;
+
     const percentage = (checked.length / items.length) * 100;
     progressFill.style.width = percentage + '%';
-    progressText.textContent = `${checked.length}/${items.length} 完成`;
+    progressText.textContent = `${checked.length} / ${items.length} 完成`;
 }
 
-// File reference demo
-document.addEventListener('DOMContentLoaded', function() {
+// ============================================
+// File Reference Demo
+// ============================================
+function initFileRefDemo() {
     const fileRefInput = document.getElementById('fileRefInput');
-    if (fileRefInput) {
-        fileRefInput.addEventListener('input', function() {
-            const result = document.getElementById('fileRefResult');
-            const path = this.value.trim();
+    if (!fileRefInput) return;
 
-            if (!path) {
-                result.textContent = '';
-                return;
-            }
+    fileRefInput.addEventListener('input', function() {
+        const result = document.getElementById('fileRefResult');
+        const path = this.value.trim();
 
-            // Generate the file reference syntax
-            if (path.includes('/')) {
-                result.innerHTML = `<code>@file:${path}</code><br><small>這會將檔案內容加入到 context 中</small>`;
-            } else {
-                result.innerHTML = `<code>@file:src/main/java/${path}</code><br><small>提示：輸入完整路徑以獲得更精確的引用</small>`;
-            }
-        });
-    }
-});
+        if (!result) return;
 
-// Prompt builder
+        if (!path) {
+            result.innerHTML = '';
+            return;
+        }
+
+        if (path.includes('/')) {
+            result.innerHTML = `<code>@file:${path}</code><br><small>這會將檔案內容加入到 context 中</small>`;
+        } else {
+            result.innerHTML = `<code>@file:src/main/java/${path}</code><br><small>提示：輸入完整路徑以獲得更精確的引用</small>`;
+        }
+    });
+}
+
+// ============================================
+// Prompt Builder
+// ============================================
 function buildPrompt() {
-    const c = document.getElementById('craftC').value || '[背景資訊]';
-    const r = document.getElementById('craftR').value || '[角色定義]';
-    const a = document.getElementById('craftA').value || '[具體動作]';
-    const f = document.getElementById('craftF').value || '[輸出格式]';
-    const t = document.getElementById('craftT').value || '[目標對象]';
+    const c = document.getElementById('craftC')?.value || '[背景資訊]';
+    const r = document.getElementById('craftR')?.value || '[角色定義]';
+    const a = document.getElementById('craftA')?.value || '[具體動作]';
+    const f = document.getElementById('craftF')?.value || '[輸出格式]';
+    const t = document.getElementById('craftT')?.value || '[目標對象]';
 
     const prompt = `${c}
 
@@ -220,10 +354,15 @@ ${a}
 
 請${f}，${t}。`;
 
-    document.getElementById('builtPrompt').textContent = prompt;
+    const output = document.getElementById('builtPrompt');
+    if (output) {
+        output.textContent = prompt;
+    }
 }
 
-// Template content
+// ============================================
+// Template System
+// ============================================
 const templates = {
     understand: `## 理解程式碼模板
 
@@ -295,27 +434,31 @@ function showTemplate(type) {
     event.target.classList.add('active');
 
     // Update content
-    document.getElementById('templateCode').textContent = templates[type];
-
-    // Re-highlight
-    if (window.hljs) {
-        hljs.highlightElement(document.getElementById('templateCode'));
+    const templateCode = document.getElementById('templateCode');
+    if (templateCode) {
+        templateCode.textContent = templates[type];
     }
 }
 
 function copyTemplate() {
-    const code = document.getElementById('templateCode').textContent;
-    navigator.clipboard.writeText(code).then(() => {
-        const btn = document.querySelector('.copy-btn');
-        const originalText = btn.textContent;
-        btn.textContent = '✅ 已複製！';
-        setTimeout(() => {
-            btn.textContent = originalText;
-        }, 2000);
+    const code = document.getElementById('templateCode');
+    if (!code) return;
+
+    navigator.clipboard.writeText(code.textContent).then(() => {
+        const btn = document.querySelector('.template-card .btn');
+        if (btn) {
+            const originalText = btn.textContent;
+            btn.textContent = '✅ 已複製！';
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 2000);
+        }
     });
 }
 
-// Scenario data
+// ============================================
+// Scenario System
+// ============================================
 const scenarios = {
     1: {
         title: '🔍 程式碼理解工作流程',
@@ -377,7 +520,13 @@ function showScenario(num) {
     const scenario = scenarios[num];
     if (!scenario) return;
 
-    document.getElementById('scenarioTitle').textContent = scenario.title;
+    const detailBlock = document.getElementById('scenarioDetailBlock');
+    const titleEl = document.getElementById('scenarioTitle');
+    const stepsEl = document.getElementById('scenarioSteps');
+
+    if (!detailBlock || !titleEl || !stepsEl) return;
+
+    titleEl.textContent = scenario.title;
 
     const stepsHtml = scenario.steps.map((step, index) => `
         <div class="workflow-step">
@@ -389,13 +538,23 @@ function showScenario(num) {
         </div>
     `).join('');
 
-    document.getElementById('scenarioSteps').innerHTML = stepsHtml;
+    stepsEl.innerHTML = stepsHtml;
+    detailBlock.style.display = 'block';
 
-    // Navigate to the detail slide
-    Reveal.next();
+    // Scroll to detail block
+    detailBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// Terminal demo
+function hideScenarioDetail() {
+    const detailBlock = document.getElementById('scenarioDetailBlock');
+    if (detailBlock) {
+        detailBlock.style.display = 'none';
+    }
+}
+
+// ============================================
+// Terminal Demo
+// ============================================
 const demoResponses = {
     explain: [
         { type: 'prompt', text: '> 請解釋 StoreService.java 的主要功能' },
@@ -424,11 +583,9 @@ const demoResponses = {
 store.getOwner().getName() 沒有做 null 檢查
 
 **修復建議：**
-\`\`\`java
 Optional.ofNullable(store.getOwner())
     .map(Owner::getName)
     .orElse("Unknown")
-\`\`\`
 
 需要我直接修改這個檔案嗎？` }
     ],
@@ -452,15 +609,15 @@ function handleTerminalInput(event) {
 
     const input = document.getElementById('terminalInput');
     const body = document.getElementById('terminalBody');
-    const text = input.value.trim();
 
+    if (!input || !body) return;
+
+    const text = input.value.trim();
     if (!text) return;
 
-    // Add user input
     body.innerHTML += `<div class="terminal-line prompt">> ${text}</div>`;
     input.value = '';
 
-    // Simple response
     setTimeout(() => {
         body.innerHTML += `<div class="terminal-line ai-response">🤖 我來幫你處理這個請求...</div>`;
         body.scrollTop = body.scrollHeight;
@@ -471,10 +628,10 @@ function runDemoCommand(type) {
     const body = document.getElementById('terminalBody');
     const responses = demoResponses[type];
 
-    if (!responses) return;
+    if (!body || !responses) return;
 
     let delay = 0;
-    responses.forEach((item, index) => {
+    responses.forEach((item) => {
         setTimeout(() => {
             let className = 'terminal-line ';
             if (item.type === 'prompt') className += 'prompt';
@@ -491,11 +648,3 @@ function runDemoCommand(type) {
         delay += item.type === 'thinking' ? 800 : 1200;
     });
 }
-
-// Initialize when Reveal is ready
-Reveal.on('ready', function() {
-    // Initialize first quiz question
-    if (document.getElementById('quizQuestion')) {
-        document.getElementById('quizQuestion').textContent = quizQuestions[0].question;
-    }
-});
